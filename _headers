@@ -1,0 +1,11 @@
+# Cloudflare Pages が全ページに付ける応答ヘッダー（このファイル自体は公開されない）
+# ・よそのサイトに埋め込ませない（予約画面を透明に重ねてクリックさせる「クリックジャッキング」対策）
+#   ページ内の <meta> の CSP では frame-ancestors が効かないので、ここで付ける
+# ・ファイルの種類を推測させない／カメラ・マイク・位置情報は使わない
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
